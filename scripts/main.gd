@@ -17,6 +17,10 @@ var go_button: Button
 var brake_button: Button
 var left_button: Button
 var right_button: Button
+var throttle_held := false
+var brake_held := false
+var left_held := false
+var right_held := false
 
 func _ready() -> void:
 	_build_environment()
@@ -28,9 +32,9 @@ func _ready() -> void:
 	_update_hud()
 
 func _process(delta: float) -> void:
-	var throttle := 1.0 if go_button.button_pressed else 0.0
-	var braking := brake_button.button_pressed
-	var steer := float(right_button.button_pressed) - float(left_button.button_pressed)
+	var throttle := 1.0 if throttle_held else 0.0
+	var braking := brake_held
+	var steer := float(right_held) - float(left_held)
 	if braking:
 		speed = move_toward(speed, 0.0, BRAKING * delta)
 	else:
@@ -188,6 +192,14 @@ func _build_hud() -> void:
 	right_button = _make_button(layer,"▶",Vector2(124,-112),Vector2(92,82),false)
 	brake_button = _make_button(layer,"BRAKE",Vector2(-236,-112),Vector2(104,82),true)
 	go_button = _make_button(layer,"GO",Vector2(-120,-112),Vector2(104,82),true)
+	left_button.button_down.connect(func(): left_held = true)
+	left_button.button_up.connect(func(): left_held = false)
+	right_button.button_down.connect(func(): right_held = true)
+	right_button.button_up.connect(func(): right_held = false)
+	brake_button.button_down.connect(func(): brake_held = true)
+	brake_button.button_up.connect(func(): brake_held = false)
+	go_button.button_down.connect(func(): throttle_held = true)
+	go_button.button_up.connect(func(): throttle_held = false)
 
 func _make_button(layer: CanvasLayer, caption: String, pos: Vector2, size: Vector2, right_anchor: bool) -> Button:
 	var b := Button.new()
