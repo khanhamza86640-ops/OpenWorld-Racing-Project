@@ -1,29 +1,30 @@
-# OpenWorld Racing Prototype
+# MOTORVERSE
 
-A first Godot 4 mobile driving prototype for Android testing.
-
-## Import on an Android phone
-
-1. Download the repository ZIP from the GitHub **Code → Download ZIP** option.
-2. Extract the ZIP using the phone's Files app.
-3. Open **Godot Engine 4 (Android Editor)**.
-4. Tap **Import**.
-5. Browse to the extracted folder named `OpenWorld-Racing-Project-main`.
-6. Select the folder that directly contains `project.godot`, then tap **Select This Folder** / confirm.
-7. If Godot shows the project path with a green check mark, tap **Import & Edit**.
-8. When the editor opens, tap the Play button (triangle) to run the prototype.
-
-If the project does not appear, check that `project.godot` is directly inside the selected folder, not one folder deeper. The Android editor needs file access permission to read the extracted folder.
+A Godot 4 mobile driving prototype. The project is being built in milestones; this repository is not yet a finished open-world game.
 
 ## Current prototype
+- Procedurally generated 3D road with lane markings and roadside city blocks.
+- Placeholder sports car with body, cabin, wheels and hubs.
+- Follow camera and daylight environment.
+- Touch controls: left, right, brake and go.
+- Speed and distance HUD.
+- Landscape mobile layout and Godot Compatibility renderer.
 
-- Basic 3D road, grass, trees, lighting and lane markings.
-- Placeholder red car and follow camera.
-- Touch controls: LEFT, RIGHT, BRAKE and GO.
-- Speed and distance display.
+## Import on Android
+1. Download this repository using Code → Download ZIP.
+2. Extract the ZIP with the phone's Files app.
+3. Open Godot Engine 4.
+4. Tap Import and select the extracted folder that directly contains project.godot.
+5. Tap Import & Edit, then tap Play.
 
-## Important status
+If import fails, check that project.godot is directly inside the selected folder.
 
-This is an early prototype only. It has not yet been confirmed running on a phone. No APK/iOS build has been exported. Realistic car models, a large open world, vehicle upgrades/customization, multiple modes and multiplayer are future development work.
+## Build roadmap
+1. Validate driving and touch controls on an Android phone.
+2. Add proper vehicle physics, camera options, audio and garage.
+3. Add a larger optimized city and traffic.
+4. Add drift, drag and circuit modes.
+5. Add vehicle selection and visual/performance customization.
+6. Evaluate online multiplayer and platform export after the core game is stable.
 
-The project uses Godot 4 and the Compatibility renderer for better Android-editor compatibility.
+Realistic licensed car assets, a large streaming open world, multiplayer, iOS export and store releases are not included yet. They require additional assets, development and device testing.
