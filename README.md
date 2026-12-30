@@ -1,30 +1,29 @@
 # MOTORVERSE
 
-A Godot 4 mobile driving prototype. The project is being built in milestones; this repository is not yet a finished open-world game.
+MOTORVERSE is an early Godot 4 mobile driving game prototype. It is not yet the complete open-world racing game.
 
-## Current prototype
-- Procedurally generated 3D road with lane markings and roadside city blocks.
-- Placeholder sports car with body, cabin, wheels and hubs.
-- Follow camera and daylight environment.
-- Touch controls: left, right, brake and go.
+## Playable prototype features
+- 3D road and procedural roadside city blocks.
+- Placeholder player car and follow camera.
+- Touch steering, accelerator and brake controls.
+- Traffic vehicles to dodge.
+- 1 km challenge with crash/finish states and restart button.
 - Speed and distance HUD.
-- Landscape mobile layout and Godot Compatibility renderer.
+- Landscape mobile layout and Compatibility renderer.
 
 ## Import on Android
-1. Download this repository using Code → Download ZIP.
+1. Download the repository using Code → Download ZIP.
 2. Extract the ZIP with the phone's Files app.
 3. Open Godot Engine 4.
 4. Tap Import and select the extracted folder that directly contains project.godot.
 5. Tap Import & Edit, then tap Play.
 
-If import fails, check that project.godot is directly inside the selected folder.
+## Still to build
+- Proper vehicle physics, suspension, tyre grip and drift handling.
+- Real car models, interiors, sound and garage.
+- Larger streamed open world, traffic AI and missions.
+- Separate drift, drag and circuit modes.
+- Car selection and visual/performance upgrades.
+- Multiplayer, iOS export and store releases.
 
-## Build roadmap
-1. Validate driving and touch controls on an Android phone.
-2. Add proper vehicle physics, camera options, audio and garage.
-3. Add a larger optimized city and traffic.
-4. Add drift, drag and circuit modes.
-5. Add vehicle selection and visual/performance customization.
-6. Evaluate online multiplayer and platform export after the core game is stable.
-
-Realistic licensed car assets, a large streaming open world, multiplayer, iOS export and store releases are not included yet. They require additional assets, development and device testing.
+This is not a finished or device-verified release. The current traffic challenge still needs to be run and tested in Godot on a phone.
