@@ -1,0 +1,30 @@
+name: MOTORVERSE Godot Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  godot-check:
+    name: Import and launch project
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Godot 4
+        uses: lihop/setup-godot@v3
+        with:
+          version: 4.4-stable
+
+      - name: Show Godot version
+        run: godot --version
+
+      - name: Import project resources
+        run: godot --headless --editor --path . --quit --import
+
+      - name: Launch main scene briefly
+        run: godot --headless --path . --quit-after 5
