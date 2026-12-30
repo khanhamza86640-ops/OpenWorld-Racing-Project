@@ -21,17 +21,23 @@ var throttle_held := false
 var brake_held := false
 var left_held := false
 var right_held := false
+var traffic: Array[Node3D] = []
+var finished := false
+var status_label: Label
 
 func _ready() -> void:
 	_build_environment()
 	_build_road()
 	_build_city()
 	_build_car()
+	_build_traffic()
 	_build_camera()
 	_build_hud()
 	_update_hud()
 
 func _process(delta: float) -> void:
+	if finished:
+		return
 	var throttle := 1.0 if throttle_held else 0.0
 	var braking := brake_held
 	var steer := float(right_held) - float(left_held)
@@ -44,6 +50,10 @@ func _process(delta: float) -> void:
 	car.position += -car.global_transform.basis.z * speed * delta
 	car.position.x = clamp(car.position.x, -5.2, 5.2)
 	distance_m += speed * delta
+	_update_traffic()
+	_check_traffic_collision()
+	if distance_m >= 1000.0:
+		_finish_run("FINISH! 1 KM COMPLETE")
 	_update_camera(delta)
 	_update_hud()
 
@@ -165,6 +175,50 @@ func _build_car() -> void:
 			hub.material_override = chrome
 			car.add_child(hub)
 
+
+func _build_traffic() -> void:
+	var paints := [_mat(Color(0.08,0.28,0.78),0.3,0.45),_mat(Color(0.9,0.72,0.04),0.3,0.4),_mat(Color(0.12,0.48,0.24),0.3,0.4)]
+	for i in range(12):
+		var npc := Node3D.new()
+		add_child(npc)
+		var lane := [-3.5,0.0,3.5][i%3]
+		npc.position = Vector3(lane,0.0,-45.0-float(i)*72.0)
+		_box(npc,Vector3(1.9,0.62,3.8),Vector3(0,0.72,0),paints[i%paints.size()])
+		_box(npc,Vector3(1.45,0.62,1.55),Vector3(0,1.30,0.12),_mat(Color(0.07,0.12,0.18),0.2,0.3))
+		traffic.append(npc)
+
+func _update_traffic() -> void:
+	for npc in traffic:
+		if npc.position.z > car.position.z + 28.0:
+			npc.position.z -= 900.0
+
+func _check_traffic_collision() -> void:
+	for npc in traffic:
+		if absf(npc.position.z-car.position.z) < 3.1 and absf(npc.position.x-car.position.x) < 2.0:
+			_finish_run("CRASH!  Tap RESTART")
+			return
+
+func _finish_run(message: String) -> void:
+	finished = true
+	speed = 0.0
+	throttle_held = false
+	brake_held = false
+	left_held = false
+	right_held = false
+	if status_label:
+		status_label.text = message
+
+func _restart_run() -> void:
+	finished = false
+	speed = 0.0
+	distance_m = 0.0
+	car.position = Vector3.ZERO
+	car.rotation = Vector3.ZERO
+	for i in range(traffic.size()):
+		traffic[i].position = Vector3([-3.5,0.0,3.5][i%3],0.0,-45.0-float(i)*72.0)
+	if status_label:
+		status_label.text = "DODGE TRAFFIC • REACH 1 KM"
+
 func _build_camera() -> void:
 	camera = Camera3D.new()
 	camera.position = Vector3(0,6.5,10.5)
@@ -192,6 +246,13 @@ func _build_hud() -> void:
 	right_button = _make_button(layer,"▶",Vector2(124,-112),Vector2(92,82),false)
 	brake_button = _make_button(layer,"BRAKE",Vector2(-236,-112),Vector2(104,82),true)
 	go_button = _make_button(layer,"GO",Vector2(-120,-112),Vector2(104,82),true)
+	status_label = Label.new()
+	status_label.text = "DODGE TRAFFIC • REACH 1 KM"
+	status_label.position = Vector2(420,22)
+	status_label.add_theme_font_size_override("font_size",22)
+	layer.add_child(status_label)
+	var restart_button := _make_button(layer,"RESTART",Vector2(-120,-205),Vector2(120,54),true)
+	restart_button.button_down.connect(_restart_run)
 	left_button.button_down.connect(func(): left_held = true)
 	left_button.button_up.connect(func(): left_held = false)
 	right_button.button_down.connect(func(): right_held = true)
