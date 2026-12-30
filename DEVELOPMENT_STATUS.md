@@ -1,20 +1,25 @@
-# OpenWorld Racing — Development Status
+# MOTORVERSE — Development Status
 
-## Current milestone: Mobile driving prototype (code updated)
+## Milestone 1: Expanded mobile driving prototype
 
-Completed in repository:
-- Godot 4 project configuration with landscape viewport settings.
-- Main 3D scene and GDScript driving prototype.
-- Placeholder red car, follow camera, touch GO/BRAKE/LEFT/RIGHT controls.
-- Road, lane markings, grass terrain, trees, lighting and speed/distance HUD.
-- Steering and speed are clamped for a simple road-driving test.
+Prepared in repository:
+- MOTORVERSE project identity and landscape configuration.
+- Procedural 3D road, lane markings, green terrain and roadside city blocks.
+- Placeholder sports car with body, cabin, wheels and wheel hubs.
+- Follow camera, daylight lighting and speed/distance HUD.
+- Touch GO, BRAKE, LEFT and RIGHT controls.
+- Godot 4 Compatibility renderer for mobile testing.
 
-## Not completed yet
-- The project has not yet been imported or run in Godot on the user's phone.
-- No Android APK or iOS build has been produced.
-- No realistic car assets, open-world streaming map, car customization, game modes, or multiplayer have been implemented.
+## Needs device validation
+- Import and run in Godot Android Editor.
+- Confirm touch layout and steering on the user's phone.
+- Tune performance and fix runtime issues reported from device testing.
 
-## Next step
-Import this repository into Godot Android Editor, run the main scene, and test touch controls. Fix any runtime or layout issues from screenshots before adding larger systems.
+## Not implemented yet
+- Realistic/licensed vehicle models and sounds.
+- Full open-world streaming map, traffic and pedestrians.
+- Garage, vehicle collection and customization.
+- Drift, drag and circuit gameplay modes.
+- Online multiplayer and iOS/Android store builds.
 
-This is an early prototype, not the finished ultra-realistic game.
+This is a staged prototype, not a finished ultra-realistic game. Next milestone is confirming the current build runs correctly on the phone before adding larger systems.
