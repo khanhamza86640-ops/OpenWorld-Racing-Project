@@ -1,8 +1,8 @@
-; Godot project configuration
+; MOTORVERSE — mobile driving prototype
 config_version=5
 
 [application]
-config/name="OpenWorld Racing Prototype"
+config/name="MOTORVERSE"
 run/main_scene="res://scenes/main.tscn"
 
 [display]
